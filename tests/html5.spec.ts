@@ -82,6 +82,29 @@ test.describe('HTML5 Player Tests', () => {
 			.evaluate((video) => Math.round(video.volume * 10) / 10)
 		expect(volume).toBe(0.1)
 	})
+
+	test('Test volume change with arrow keys and a volume step of 0.05', async ({ page }) => {
+		await page.click('.v-bigPlay')
+
+		await page.evaluate(() => {
+			const volumeBar = document.querySelector('.v-volumeBar')
+			volumeBar.value = '0.5'
+			volumeBar.dispatchEvent(new Event('input'))
+		})
+		await page.locator('.v-vlite').focus()
+
+		const video = page.locator('video')
+		const getVolume = () => video.evaluate((v) => v.volume)
+
+		await page.keyboard.press('ArrowDown')
+		await expect.poll(getVolume).toBeCloseTo(0.45, 5)
+
+		await page.keyboard.press('ArrowDown')
+		await expect.poll(getVolume).toBeCloseTo(0.4, 5)
+
+		await page.keyboard.press('ArrowUp')
+		await expect.poll(getVolume).toBeCloseTo(0.45, 5)
+	})
 })
 
 test.describe('HTML5 Player Mobile Overlay Tests', () => {
