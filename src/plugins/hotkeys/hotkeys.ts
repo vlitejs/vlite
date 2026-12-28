@@ -107,12 +107,21 @@ export default class Hotkeys {
 	}
 
 	/**
+	 * Remove floating point noise from a volume value, without snapping it to tenths
+	 * @param volume Volume value
+	 * @returns Rounded volume value
+	 */
+	roundVolume(volume: number) {
+		return Math.round(volume * 1e6) / 1e6
+	}
+
+	/**
 	 * Increase the player volume
 	 */
 	increaseVolume() {
 		this.player.isMuted && this.player.unMute()
 		this.player.getVolume().then((volume: number) => {
-			this.player.setVolume(Math.min(Math.round((volume + this.volumeStep) * 10) / 10, 1))
+			this.player.setVolume(Math.min(this.roundVolume(volume + this.volumeStep), 1))
 		})
 	}
 
@@ -121,7 +130,7 @@ export default class Hotkeys {
 	 */
 	decreaseVolume() {
 		this.player.getVolume().then((volume: number) => {
-			this.player.setVolume(Math.max(Math.round((volume - this.volumeStep) * 10) / 10, 0))
+			this.player.setVolume(Math.max(this.roundVolume(volume - this.volumeStep), 0))
 		})
 	}
 

@@ -29,7 +29,7 @@ Vlitejs.registerPlugin('airplay', VlitejsAirplay)
 Vlitejs.registerPlugin('volume-bar', VlitejsVolumeBar)
 Vlitejs.registerPlugin('hotkeys', VlitejsHotkeys, {
 	seekStep: 3,
-	volumeStep: 0.2
+	volumeStep: 0.05
 })
 Vlitejs.registerPlugin('mobile', VlitejsMobile)
 
